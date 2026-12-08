@@ -10,7 +10,7 @@ service cloud.firestore {
     }
     // Semana 1 empieza el 26/11/2026 (UTC). Cambia la fecha si la cambias en index.html
     function yaAbierta(w) {
-      return request.time >= timestamp.date(2026, 12, 7) + duration.value((int(w) - 1) * 7, 'd');
+      return request.time >= timestamp.date(2026,11,7) + duration.value((int(w) - 1) * 7, 'd');
     }
 
     match /weeks/{w} {
