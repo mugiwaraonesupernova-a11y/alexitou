@@ -9,6 +9,6 @@ firebase.initializeApp({
   authDomain: "alexitou-ca6f3.firebaseapp.com",
   projectId: "alexitou-ca6f3",
   messagingSenderId: "277670327832",
-  appId: appId: "1:277670327832:web:a0661f9e68463b58b6f56d"
+  appId: "1:277670327832:web:a0661f9e68463b58b6f56d"
 });
 firebase.messaging();

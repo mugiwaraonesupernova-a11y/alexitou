@@ -151,7 +151,7 @@ import {getFirestore,collection,doc,setDoc,deleteDoc,onSnapshot,serverTimestamp}
 import {getMessaging,getToken,onMessage,isSupported} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-messaging.js";
 
 /* ====== CONFIGURACIÓN (rellena esto) ====== */
-const CFG={apiKey:"AIzaSyCPDidEDgv1ow-WcBMreCXEQjjBbXacbfo",authDomain:"nuestro-ano.firebaseapp.com",projectId:"nuestro-ano",messagingSenderId:"838067903357",appId:"1:838067903357:web:7d61bc901d53eb7db68a14"};
+const CFG={apiKey:"AIzaSyBezGSARt2WWomZGcoZUt3I1k05AbWBf7s",authDomain:"alexitou-ca6f3.firebaseapp.com",projectId:"alexitou-ca6f3",messagingSenderId:"277670327832",appId:"1:277670327832:web:a0661f9e68463b58b6f56d"};
 const VAPID="PEGA_AQUI";   // Configuración del proyecto → Cloud Messaging → Certificados web push
 const EMAILS=["alex@example.com","laura@example.com"];   // [Alex, Laura]
 const P=["Alex","Laura"];
@@ -317,7 +317,7 @@ onAuthStateChanged(auth,user=>{
     hearts={};snap.forEach(d=>{hearts[d.data().n]=true});render();
   },()=>{}));
 });
-const TOGETHER=Date.UTC(2024,11,26);   // 26 de diciembre de 2024
+const TOGETHER=Date.UTC(2025,12,20);   // 26 de diciembre de 2024
 function days(){
   const t=new Date(),d=Math.floor((Date.UTC(t.getFullYear(),t.getMonth(),t.getDate())-TOGETHER)/864e5);
   $("days").textContent=d+(d===1?" día contigo":" días contigo");
