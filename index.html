@@ -155,7 +155,7 @@ const CFG={apiKey:"AIzaSyBezGSARt2WWomZGcoZUt3I1k05AbWBf7s",authDomain:"alexitou
 const VAPID="PEGA_AQUI";   // Configuración del proyecto → Cloud Messaging → Certificados web push
 const EMAILS=["alex@example.com","laura@example.com"];   // [Alex, Laura]
 const P=["Alex","Laura"];
-const START=Date.UTC(2026,12,7);   // semana 1 (misma fecha que en firestore.rules)
+const START=Date.UTC(2026,11,7);   // semana 1 (misma fecha que en firestore.rules)
 /* ========================================= */
 
 const $=i=>document.getElementById(i);
@@ -295,10 +295,14 @@ for(const b of document.querySelectorAll("[data-w]"))b.onclick=()=>{
   $("step1").style.display="none";$("step2").style.display="flex";$("err").textContent="";$("pw").value="";$("pw").focus();
 };
 $("back").onclick=()=>{$("wTitle").textContent="¿Quién eres?";$("step2").style.display="none";$("step1").style.display=""};
+function authMsg(e){
+  const m={"auth/invalid-credential":"Email o contraseña incorrectos.","auth/wrong-password":"Email o contraseña incorrectos.","auth/user-not-found":"Ese usuario no existe en Firebase.","auth/unauthorized-domain":"Esta web no está autorizada en Firebase (Authentication → Configuración → Dominios autorizados).","auth/operation-not-allowed":"El acceso con correo y contraseña no está activado en Firebase.","auth/network-request-failed":"Sin conexión.","auth/too-many-requests":"Demasiados intentos, espera unos minutos."};
+  return m[e.code]||("Error: "+(e.code||e.message));
+}
 async function enter(){
   $("err").textContent="";
   try{await signInWithEmailAndPassword(auth,EMAILS[pickedW],$("pw").value)}
-  catch(e){$("err").textContent="Contraseña incorrecta o sin conexión."}
+  catch(e){$("err").textContent=authMsg(e)}
 }
 $("enter").onclick=enter;
 $("pw").onkeydown=e=>{if(e.key==="Enter")enter()};
